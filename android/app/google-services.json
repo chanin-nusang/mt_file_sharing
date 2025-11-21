@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "551239350408",
+    "project_id": "mt-file-sharing",
+    "storage_bucket": "mt-file-sharing.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:551239350408:android:e26e70127a3fca6222473d",
+        "android_client_info": {
+          "package_name": "com.example.mt_file_sharing"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyArw_S2c_Olk5L5-QL9PSS7SD7wXoK1Tzg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
