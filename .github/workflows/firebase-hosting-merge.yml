@@ -1,0 +1,32 @@
+name: Deploy to Firebase Hosting on merge
+on:
+  push:
+    branches:
+      - main # หรือ master ตามชื่อ branch หลักของคุณ
+
+jobs:
+  build_and_deploy:
+    runs-on: ubuntu-latest
+    steps:
+      # 1. ดึง Code ลงมา
+      - uses: actions/checkout@v4
+
+      # 2. ติดตั้ง Flutter (พระเอกของเรา)
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: 'stable'
+          # flutter-version: '3.19.0' # ระบุ version ก็ได้ถ้าอยากล็อค
+
+      # 3. ลง Dependencies
+      - run: flutter pub get
+
+      # 4. Build Web Project
+      - run: flutter build web
+
+      # 5. Deploy ขึ้น Firebase (ใช้ Service Account ที่ CLI สร้างให้เมื่อกี้)
+      - uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: '${{ secrets.GITHUB_TOKEN }}'
+          firebaseServiceAccount: '${{ secrets.FIREBASE_SERVICE_ACCOUNT_YOUR_PROJECT_ID }}'
+          channelId: live
+          projectId: mt-file-sharing # แก้เป็น Project ID ของคุณ (ดูใน firebase.json ได้)
